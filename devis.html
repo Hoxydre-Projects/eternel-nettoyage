@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demander un devis | Eternel Nettoyage, Annecy</title>
+<meta name="description" content="Décrivez votre besoin de nettoyage à Annecy et alentours : prestation, commune et coordonnées. Vous pouvez aussi appeler le 09 70 70 75 91.">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="wrap">Maquette de démonstration, site non officiel</p>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="index.html">Eternel Nettoyage</a>
+<nav aria-label="Principal">
+<ul class="menu">
+<li><a href="bureaux-commerces.html">Bureaux et commerces</a></li>
+<li><a href="fin-de-chantier.html">Fin de chantier</a></li>
+<li><a href="exterieurs.html">Extérieurs</a></li>
+<li><a href="conciergerie.html">Conciergerie</a></li>
+</ul>
+</nav>
+<div class="actions">
+<a class="btn-ghost" href="tel:+33970707591">09 70 70 75 91</a>
+<a class="btn" href="devis.html" aria-current="page">Demander un devis</a>
+</div>
+</div>
+</header>
+<main>
+<section class="page-head">
+<div class="wrap">
+<h1>Demander un devis</h1>
+<p class="lede">Trois petites étapes pour décrire votre besoin.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap">
+<form class="form" id="devis" method="post">
+<fieldset>
+<legend>1. Votre prestation</legend>
+<label>Prestation
+<select name="prestation" required>
+<option value="">Choisissez une prestation</option>
+<option>Nettoyage de bureaux</option>
+<option>Nettoyage de commerce</option>
+<option>Nettoyage de vitres</option>
+<option>Nettoyage de fin de chantier</option>
+<option>Entretien de piscine</option>
+<option>Espaces verts</option>
+<option>Nettoyage de parking</option>
+<option>Conciergerie d'entreprise</option>
+</select>
+</label>
+<label>Fréquence
+<select name="frequence" required>
+<option value="">Choisissez une fréquence</option>
+<option>Ponctuel</option>
+<option>Régulier</option>
+</select>
+</label>
+</fieldset>
+<fieldset>
+<legend>2. Le lieu</legend>
+<label>Commune<input name="commune" autocomplete="address-level2" maxlength="100" required></label>
+<label>Surface approximative (facultatif)<input name="surface" maxlength="60"></label>
+</fieldset>
+<fieldset>
+<legend>3. Vos coordonnées</legend>
+<label>Nom<input name="name" autocomplete="name" maxlength="100" required></label>
+<label>E-mail<input type="email" name="email" autocomplete="email" maxlength="200" required></label>
+<label>Téléphone (facultatif)<input type="tel" name="telephone" autocomplete="tel" maxlength="30"></label>
+<label>Message<textarea name="message" rows="5" maxlength="1500" required></textarea></label>
+</fieldset>
+<label class="hp" aria-hidden="true">Ne pas remplir<input name="website" tabindex="-1" autocomplete="off"></label>
+<p><strong>Maquette : votre demande n'est pas transmise à l'entreprise.</strong></p>
+<div class="actions">
+<button class="btn" type="submit">Envoyer ma demande</button>
+<a class="btn-ghost" href="tel:+33970707591">Appeler le 09 70 70 75 91</a>
+</div>
+<p id="retour" role="status" aria-live="polite"></p>
+<noscript><p>Le formulaire a besoin de JavaScript. Appelez le 09 70 70 75 91.</p></noscript>
+</form>
+</div>
+</section>
+
+<section class="section alt">
+<div class="wrap">
+<div class="split">
+<figure><img src="images/balai-microfibre-sur-parquet-clair-burea.svg" alt="Balai plat en microfibre passé sur un parquet clair" width="1568" height="882"></figure>
+<div>
+<h2>Pour vos intérieurs</h2>
+<p>Indiquez le type de local et les surfaces à traiter. <a href="bureaux-commerces.html">Voir les bureaux et commerces</a></p>
+</div>
+</div>
+<div class="split reverse">
+<figure><img src="images/piscine-propre-et-sa-terrasse-exterieurs.svg" alt="Piscine à l'eau claire bordée d'une terrasse propre" width="1568" height="882"></figure>
+<div>
+<h2>Pour vos extérieurs</h2>
+<p>Précisez s'il s'agit d'une piscine, d'espaces verts ou d'un parking. <a href="exterieurs.html">Voir les extérieurs</a></p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div>
+<p class="brand"><img src="images/logo-eternel-nettoyage-dore-fond-transpa.svg" alt="Eternel Nettoyage" width="180" height="82"></p>
+<p>Nettoyage professionnel à Annecy et alentours.</p>
+</div>
+<p>1 B chemin du Piou, 74940 Annecy<br>Zone : Annecy, Annecy-le-Vieux, Menthon-Saint-Bernard, Talloires, Chavanod, vallée de l'Arve, Savoie</p>
+<p><a href="tel:+33970707591">09 70 70 75 91</a><br><a href="tel:+33624853570">06 24 85 35 70</a><br><a href="mailto:contact@eternel-nettoyage.fr">contact@eternel-nettoyage.fr</a><br><a href="mentions-legales.html">Mentions légales</a></p>
+</div>
+</footer>
+<script>
+const form = document.getElementById('devis');
+const retour = document.getElementById('retour');
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const bouton = form.querySelector('button');
+  const data = new FormData(form);
+  const message = [
+    'Prestation : ' + data.get('prestation'),
+    'Fréquence : ' + data.get('frequence'),
+    'Commune : ' + data.get('commune'),
+    'Surface : ' + (data.get('surface') || 'non précisée'),
+    'Téléphone : ' + (data.get('telephone') || 'non précisé'),
+    '',
+    data.get('message')
+  ].join('\n');
+  bouton.disabled = true;
+  retour.textContent = 'Envoi en cours…';
+  try {
+    const reponse = await fetch('__API_URL__/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: data.get('name'),
+        email: data.get('email'),
+        message: message,
+        website: data.get('website')
+      })
+    });
+    if (!reponse.ok) throw new Error();
+    form.reset();
+    retour.textContent = "Votre demande est enregistrée sur cette maquette, mais pas transmise à l'entreprise. Pour la joindre, appelez le 09 70 70 75 91.";
+  } catch (erreur) {
+    retour.textContent = "L'envoi n'a pas fonctionné. Réessayez ou appelez le 09 70 70 75 91.";
+  }
+  bouton.disabled = false;
+});
+</script>
+</body>
+</html>
