@@ -10,8 +10,8 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="site-header">
 <p class="wrap">Maquette de démonstration, site non officiel</p>
+<header class="site-header">
 <div class="wrap">
 <a class="brand" href="index.html">Eternel Nettoyage</a>
 <nav aria-label="Principal">
@@ -20,28 +20,24 @@
 <li><a href="fin-de-chantier.html">Fin de chantier</a></li>
 <li><a href="exterieurs.html">Extérieurs</a></li>
 <li><a href="conciergerie.html">Conciergerie</a></li>
+<li><a href="tel:+33970707591">09 70 70 75 91</a></li>
+<li><a href="devis.html" aria-current="page">Demander un devis</a></li>
 </ul>
 </nav>
-<div class="actions">
-<a class="btn-ghost" href="tel:+33970707591">09 70 70 75 91</a>
-<a class="btn" href="devis.html" aria-current="page">Demander un devis</a>
-</div>
 </div>
 </header>
 <main>
-<section class="wrap page-head avec-photo">
-<div>
+<section class="page-head">
+<div class="wrap">
 <h1>Demander un devis</h1>
 <p class="lede">Trois étapes, ou un appel au <a href="tel:+33970707591">09 70 70 75 91</a>.</p>
 </div>
-<figure><img src="images/balai-microfibre-sur-parquet-clair-burea.svg" alt="Balai plat en microfibre passé sur un parquet clair" width="1568" height="882"></figure>
 </section>
 
 <section class="section">
 <div class="wrap">
 <form class="form" id="devis" method="post">
-<fieldset>
-<legend>1. Votre prestation</legend>
+<h3>1. Votre prestation</h3>
 <label>Prestation
 <select name="prestation" required>
 <option value="">Choisissez une prestation</option>
@@ -62,19 +58,14 @@
 <option>Régulier</option>
 </select>
 </label>
-</fieldset>
-<fieldset>
-<legend>2. Le lieu</legend>
+<h3>2. Le lieu</h3>
 <label>Commune<input name="commune" autocomplete="address-level2" maxlength="100" required></label>
 <label>Surface approximative (facultatif)<input name="surface" maxlength="60"></label>
-</fieldset>
-<fieldset>
-<legend>3. Vos coordonnées</legend>
+<h3>3. Vos coordonnées</h3>
 <label>Nom<input name="name" autocomplete="name" maxlength="100" required></label>
 <label>E-mail<input type="email" name="email" autocomplete="email" maxlength="200" required></label>
 <label>Téléphone (facultatif)<input type="tel" name="telephone" autocomplete="tel" maxlength="30"></label>
 <label>Message<textarea name="message" rows="5" maxlength="1500" required></textarea></label>
-</fieldset>
 <label class="hp" aria-hidden="true">Ne pas remplir<input name="website" tabindex="-1" autocomplete="off"></label>
 <p><strong>Maquette : votre demande n'est pas transmise à l'entreprise.</strong></p>
 <div class="actions">
