@@ -43,6 +43,9 @@ a { color: var(--accent); text-underline-offset: 0.22em; }
 .menu { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin: 0; padding: 0; list-style: none; }
 .menu a { display: inline-block; min-width: 44px; padding: 0.7rem 0; font-size: 0.95rem; text-decoration: none; background: var(--fond); color: var(--texte); border-bottom: 2px solid transparent; }
 .menu a:hover, .menu a[aria-current="page"] { border-bottom-color: var(--accent); }
+.menu { align-items: center; }
+.menu a.btn { padding: 0.75rem 1.2rem; background: var(--accent); color: var(--sur-accent); border: 1px solid var(--accent); font-weight: 600; }
+.bandeau { margin: 0; max-width: none; padding: 0.45rem 1.25rem; background: var(--texte); color: var(--fond); text-align: center; font-size: 0.9rem; line-height: 1.4; }
 
 /* Boutons */
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2.25rem; }
