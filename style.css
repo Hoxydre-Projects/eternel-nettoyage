@@ -43,6 +43,31 @@ a { color: var(--accent); text-underline-offset: 0.22em; }
 .menu { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin: 0; padding: 0; list-style: none; }
 .menu a { display: inline-block; min-width: 44px; padding: 0.7rem 0; font-size: 0.95rem; text-decoration: none; background: var(--fond); color: var(--texte); border-bottom: 2px solid transparent; }
 .menu a:hover, .menu a[aria-current="page"] { border-bottom-color: var(--accent); }
+.menu a.btn { padding: 0.7rem 1.1rem; background: var(--accent); color: var(--sur-accent); border: 1px solid var(--accent); }
+
+/* Bandeau d'information (maquette, fermeture…) : DANS l'en-tête, tout en haut, pleine largeur */
+.bandeau { max-width: none; margin: 0; padding: 0.4rem 1rem; text-align: center; font-size: 0.85rem; background: var(--texte); color: var(--fond); }
+/* Appel et bouton principal dans l'en-tête : visibles aussi sur téléphone, sans ouvrir de menu */
+.header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; }
+.header-actions a:not(.btn) { display: inline-block; padding: 0.7rem 0; font-weight: 600; text-decoration: none; background: var(--fond); color: var(--texte); white-space: nowrap; }
+.header-actions .btn { padding: 0.7rem 1.1rem; font-size: 0.95rem; }
+@media (max-width: 40rem) { .site-header { position: static; } .site-header .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; width: 100%; overflow: visible; } .site-header .menu a { padding: 0.6rem 0; } }
+
+/* Devis : formulaire et photo */
+.form h2 { font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem); }
+.devis-photo { margin: 2.5rem 0 0; }
+.devis-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--rayon); }
+@media (min-width: 60rem) { .devis-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; align-items: start; } .devis-photo { margin: 0; } }
+
+/* Conciergerie : grande composition typographique */
+.concierge { padding-block: clamp(2rem, 4vw, 3.5rem); background: var(--texte); color: #FFFFFF; }
+.concierge h1 { font-size: clamp(2.25rem, 1.7rem + 2.2vw, 3.5rem); }
+.concierge h2 { margin: 2rem 0 0.5rem; font-size: 1.4rem; }
+.services { list-style: none; margin: 2rem 0 0; padding: 0; }
+.services li { padding-block: 1rem; border-top: 1px solid rgb(255 255 255 / 0.3); }
+.services h3 { margin: 0 0 0.25rem; font-size: 2rem; line-height: 1.1; }
+.services p { margin: 0; }
+@media (min-width: 60rem) { .concierge .wrap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 4rem; align-items: start; } .services { margin: 0; } .services h3 { font-size: clamp(2.5rem, 1.5rem + 2vw, 3.25rem); } }
 
 /* Boutons */
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2.25rem; }
@@ -76,7 +101,7 @@ a { color: var(--accent); text-underline-offset: 0.22em; }
 .page-head + .section { padding-top: clamp(2rem, 4vw, 3rem); }
 .page-head figure { margin: 0; }
 .page-head figure img { width: 100%; aspect-ratio: 4 / 3; max-height: 24rem; object-fit: cover; object-position: 50% 30%; border-radius: var(--rayon); }
-.page-head.avec-photo { display: grid; gap: 1.5rem; align-items: center; }
+.page-head.avec-photo { display: grid; gap: 1.5rem; align-items: center; margin-bottom: 3rem; }
 
 /* Cartes (formules, produits, prestations) */
 .cards { display: grid; gap: 2.5rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
@@ -145,7 +170,7 @@ a { color: var(--accent); text-underline-offset: 0.22em; }
 .site-footer .brand { padding: 0; }
 
 @media (min-width: 52rem) {
-  .section-head { grid-template-columns: 1.2fr 1fr; align-items: end; }
+  .section-head { grid-template-columns: 1.2fr 1fr; align-items: start; }
   .hero-split { grid-template-columns: 1.1fr 0.9fr; gap: 5rem; }
   .page-head.avec-photo { grid-template-columns: 1fr 1fr; gap: 4rem; }
   .hero-type .hero-foot { grid-template-columns: 1.3fr auto; }
@@ -167,3 +192,59 @@ a { color: var(--accent); text-underline-offset: 0.22em; }
   .hero-photo .wrap, .hero-split > div, .hero-type h1 { animation: monte 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 }
 @keyframes monte { from { transform: translateY(2.5rem); } to { transform: none; } }
+
+/* En-tête compact sur téléphone */
+@media (max-width: 47.99rem) {
+  .site-header { position: relative; }
+  .site-header .wrap { gap: 0 1rem; padding-block: 0.2rem; }
+  .site-header nav { width: 100%; min-width: 0; }
+  .brand { padding: 0.35rem 0; font-size: 1.35rem; }
+  .menu { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; gap: 0 1.25rem; }
+  .menu a { min-height: 44px; padding: 0.6rem 0; }
+  .menu a:focus-visible { outline-offset: -3px; }
+}
+
+/* Accueil : quatre cartes en 2 x 2 */
+.cards.quatre { grid-template-columns: 1fr; }
+.cards.quatre figure img { aspect-ratio: 4 / 3; }
+@media (min-width: 48rem) {
+  .cards.quatre { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Accueil : la photo reste visible */
+@media (max-width: 51.99rem) {
+  .hero-photo { display: block; min-height: 0; }
+  .hero-photo > img { position: static; height: 45svh; object-position: 50% 50%; z-index: auto; }
+  .hero-photo::after { display: none; }
+  .hero-photo .wrap { padding-block: 1.75rem 2.5rem; }
+}
+@media (min-width: 52rem) {
+  .hero-photo { align-items: center; }
+  .hero-photo > img { object-position: 0% 0%; }
+  .hero-photo::after { background: linear-gradient(to left, rgb(10 9 8 / 0.92), rgb(10 9 8 / 0.8) 45%, rgb(10 9 8 / 0) 68%); }
+  .hero-photo .wrap { padding-left: 55%; }
+  .hero-photo h1 { font-size: clamp(2.25rem, 1rem + 2.8vw, 3.75rem); }
+}
+
+/* Devis : formulaire et photo */
+.devis-grille { display: grid; gap: 2.5rem; align-items: start; }
+.devis-photo { margin: 0; }
+.devis-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--rayon); }
+.form h2.etape { font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem); line-height: 1.2; margin: 2.5rem 0 0.5rem; }
+.form h2.etape:first-child { margin-top: 0; }
+@media (min-width: 52rem) {
+  .devis-grille { grid-template-columns: minmax(0, 36rem) minmax(0, 1fr); gap: 4rem; }
+  .devis-photo { position: sticky; top: 8rem; }
+  .devis-photo img { aspect-ratio: 3 / 4; max-height: calc(100svh - 10rem); }
+}
+
+/* Galeries : la dernière photo remplit la rangée */
+@media (min-width: 52rem) {
+  .mosaic figure.pleine { grid-column: 1 / -1; }
+}
+
+/* Conciergerie : petite photo de la ligne Véhicules */
+.vignette { width: 12rem; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--rayon); }
+@media (min-width: 52rem) {
+  .rows.avec-vignette > li { grid-template-columns: 1fr 1.2fr 12rem; }
+}
